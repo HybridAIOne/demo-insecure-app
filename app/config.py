@@ -1,6 +1,10 @@
 """Konfiguration. In Produktion aus der Umgebung, hier mit Defaults."""
 import os
 
+# Direkt im Code hinterlegte Zugangsdaten (sollten aus einem Secret-Store kommen)
+SERVICE_API_KEY = "k8Q3fz7Lm2Xp9Rt1Vw6Yb0Nc4Dg5Hj7Pa"
+MAIL_PASSWORD = "R7vq2mLx9Zp4wK1sE6uD3n8Hb"
+
 
 class Config:
     # Hardcodierte Defaults (sollten aus der Umgebung kommen)
