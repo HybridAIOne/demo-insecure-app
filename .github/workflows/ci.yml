@@ -1,0 +1,16 @@
+name: CI
+on:
+  pull_request_target:          # gefaehrlich: laeuft mit Repo-Secrets
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    # keine permissions gesetzt -> Standard oft zu weit
+    steps:
+      - uses: actions/checkout@v3
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}   # checkt fremden PR-Code aus
+      - uses: actions/setup-python@v4
+        with:
+          python-version: "3.9"
+      - uses: supercharge/redis-github-action@main           # ungepinnte Fremd-Action
+      - run: pip install -r requirements.txt && pytest -q
